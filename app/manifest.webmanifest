@@ -5,8 +5,8 @@
   "start_url": "/",
   "id": "bonk-big-word/v1.0",
   "display": "standalone",
-  "background_color": "#c084fc",
-  "theme_color": "#7c3aed",
+  "background_color": "#f1eeff",
+  "theme_color": "#f1eeff",
   "orientation": "portrait",
   "launch_handler": {
     "client_mode": ["focus-existing", "auto"]

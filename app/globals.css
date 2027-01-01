@@ -1,75 +1,97 @@
 @import "tailwindcss";
 
-:root {
-  --background: #7667e3;
-  --foreground: #e6e4f7;
+:root,
+[data-team="purple"] {
+  --ground: #efebff;
+  --ink: #1c0f5c;
+  --main: #4b35c4;
+  --soft: #cdc3ff;
+  --deep: #2e1c96;
+  --easy: #a594ff;
+  --easy-ink: #1c0f5c;
+  --hard: #2e1c96;
+  --hard-ink: #e9e4ff;
+}
 
-  --orangeee-100: hsl(10 55 93);
-  --orangeee-400: hsl(10 69 71);
-  --orangeee-500: hsl(10 63 59);
-
-  --purpleee-100: hsl(247 55 93);
-  --purpleee-400: hsl(247 69 71);
-  --purpleee-500: hsl(247 63 59);
+[data-team="orange"] {
+  --ground: #ffede6;
+  --ink: #3d0f00;
+  --main: #b93a12;
+  --soft: #ffc9b3;
+  --deep: #7a2408;
+  --easy: #ff8a5c;
+  --easy-ink: #3d0f00;
+  --hard: #7a2408;
+  --hard-ink: #ffe3d8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --font-sans: var(--font-google-sans-flex), system-ui, sans-serif;
 
-  --color-purpleee-100: var(--purpleee-100);
-  --color-purpleee-400: var(--purpleee-400);
-  --color-purpleee-500: var(--purpleee-500);
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-main: var(--main);
+  --color-soft: var(--soft);
+  --color-deep: var(--deep);
+  --color-easy: var(--easy);
+  --color-easy-ink: var(--easy-ink);
+  --color-hard: var(--hard);
+  --color-hard-ink: var(--hard-ink);
+}
 
-  --color-orangeee-100: var(--orangeee-100);
-  --color-orangeee-400: var(--orangeee-400);
-  --color-orangeee-500: var(--orangeee-500);
+@theme {
+  --color-lilac-50: #f1eeff;
+  --color-lilac-200: #ddd6ff;
+  --color-lilac-300: #cfc8ee;
+  --color-lilac-600: #54479a;
+  --color-lilac-700: #4b35c4;
+  --color-lilac-900: #2e1c96;
+  --color-lilac-950: #1f1060;
+}
 
-  --font-bricolage: var(--font-bricolage-grotesque);
+/* Letter width on Google Sans Flex, from wide-25 to wide-151, always fully rounded. */
+@utility wide-* {
+  --wide: --value(integer);
+  font-variation-settings:
+    "wdth" var(--wide),
+    "ROND" 100;
+}
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: 1.875rem;
-  --text-4xl: 2.25rem;
-  --text-5xl: 3rem;
-  --text-6xl: 3.75rem;
-  --text-7xl: 4.5rem;
-  --text-8xl: 6rem;
-  --text-9xl: 8rem;
-  --text-10xl: 10rem;
-  --text-11xl: 12rem;
-  --text-12xl: 14rem;
+@utility safe-screen {
+  padding-top: max(1.25rem, calc(env(safe-area-inset-top) + 0.5rem));
+  padding-bottom: max(1.25rem, calc(env(safe-area-inset-bottom) + 0.5rem));
+}
 
-  --radius-sm: 0.25rem;
-  --radius: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --radius-xl: 1.25rem;
-  --radius-2xl: 1.5rem;
-  --radius-3xl: 2rem;
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@utility animate-turn {
+  animation: turn 40s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-bricolage-grotesque), sans-serif;
+  overflow-x: hidden;
+  background: var(--color-lilac-50);
+  color: var(--color-lilac-950);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
 }
 
-@layer components {
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-[550] leading-[1.1];
-  }
+button,
+a {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
 
-  p {
-    @apply font-[550] leading-[1.3];
-  }
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
 }
