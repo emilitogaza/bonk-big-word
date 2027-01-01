@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Google_Sans_Flex } from "next/font/google";
+import { Providers } from "@/components/providers";
 import "./globals.css";
 
-const bricolageGrotesque = Bricolage_Grotesque({
-  variable: "--font-bricolage-grotesque",
+const googleSansFlex = Google_Sans_Flex({
+  variable: "--font-google-sans-flex",
   subsets: ["latin"],
+  axes: ["wdth", "ROND"],
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -24,15 +27,20 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  viewportFit: "cover",
+  themeColor: "#f1eeff",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`$${bricolageGrotesque.variable} antialiased`}>
-        {children}
+    <html lang="en" className={googleSansFlex.variable}>
+      <body className="antialiased">
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
